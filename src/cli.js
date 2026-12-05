@@ -68,12 +68,20 @@ async function writeResults(results, scanned, total, complete = false) {
   await fs.writeFile(path.join(opts.output, 'progress.json'), JSON.stringify({ scanned, total, complete, updated_at: new Date().toISOString() }, null, 2));
 }
 
-const results = await crawlDomains(domains, config, async (r, done, total) => {
+
+const results = new Array(domains.length);
+
+await crawlDomains(domains, config, async (r, done, total, index) => {
+  results[index] = r;
+
   console.log(`[${done}/${total}] ${r.domain}: ${r.summary.classification} (${r.summary.script_count} scripts; ${r.summary.runtime_modification_count} runtime changes)`);
-  if (done % 100 === 0) {
+
+  if (done % 10 === 0) {
     await writeResults(results, done, total, false);
     console.log(`\nCheckpoint saved: ${opts.output}/ (after ${done} websites)\n`);
   }
 });
+
 await writeResults(results, results.length, domains.length, true);
 console.log(`\nFinal results written to ${opts.output}/`);
+

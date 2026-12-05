@@ -150,7 +150,7 @@ export async function crawlDomains(domains, opts, onResult = () => {}) {
       if (i >= domains.length) return;
       results[i] = await scanOne(browser, domains[i], opts);
       completed += 1;
-      await onResult(results[i], completed, domains.length);
+      await onResult(results[i], completed, domains.length, i);
     }
   }
   try { await Promise.all(Array.from({ length: Math.min(opts.concurrency, domains.length) }, worker)); }
