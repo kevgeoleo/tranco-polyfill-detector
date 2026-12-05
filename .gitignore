@@ -1,0 +1,7 @@
+node_modules/
+results*/
+.DS_Store
+package-lock.json
+.env
+results/
+command.txt
